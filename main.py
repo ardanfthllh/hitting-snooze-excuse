@@ -20,6 +20,8 @@ def output_dir() -> Path:
 
 
 def main() -> None:
+    if not ENTRY.strip() or not 1 <= len(ENTRY) <= 200 or "\n" in ENTRY:
+        raise ValueError("entry must be one line of 1-200 characters")
     destination = output_dir()
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
